@@ -1,0 +1,2 @@
+# This file ensures the cassettes directory is tracked by git
+# VCR cassettes are stored here for HTTP request/response recording
