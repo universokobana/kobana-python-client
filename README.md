@@ -239,15 +239,52 @@ pip install -e ".[dev]"
 ### Running Tests
 
 ```bash
-# Run all tests
+# Run all tests (unit + integration)
 pytest
 
 # Run with coverage
 pytest --cov=kobana
 
-# Run specific tests
-pytest tests/test_client.py -v
+# Run only unit tests
+pytest tests/test_*.py tests/resources/
+
+# Run only integration tests
+pytest tests/integration/ -v
 ```
+
+### Integration Tests
+
+Integration tests use [VCRpy](https://vcrpy.readthedocs.io/) to record and replay HTTP interactions. This allows tests to run offline after the initial recording.
+
+**First run (record cassettes):**
+
+```bash
+# Set your API token
+cp .env.example .env
+# Edit .env and add your KOBANA_API_TOKEN
+
+# Run integration tests (will record HTTP interactions)
+pytest tests/integration/ -v
+```
+
+**Subsequent runs (replay from cassettes):**
+
+```bash
+# Tests run offline using recorded cassettes
+pytest tests/integration/ -v
+```
+
+**Re-record cassettes (when API changes):**
+
+```bash
+# Delete existing cassettes
+rm tests/integration/cassettes/*.yaml
+
+# Run tests to record new cassettes
+pytest tests/integration/ -v
+```
+
+Cassettes are stored in `tests/integration/cassettes/`. Authorization headers are automatically filtered from recordings.
 
 ### Code Quality
 
