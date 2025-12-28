@@ -73,7 +73,6 @@ You can configure the SDK using environment variables:
 ```bash
 export KOBANA_API_TOKEN="your-api-token"
 export KOBANA_ENVIRONMENT="sandbox"  # sandbox or production
-export KOBANA_API_VERSION="v1"       # v1 or v2
 export KOBANA_DEBUG="false"          # true or false
 ```
 
@@ -83,7 +82,6 @@ export KOBANA_DEBUG="false"          # true or false
 |--------|------|---------|-------------|
 | `api_token` | str | - | Your Kobana API token (required) |
 | `environment` | str | "sandbox" | API environment: "sandbox" or "production" |
-| `api_version` | str | "v1" | API version: "v1" or "v2" |
 | `debug` | bool | False | Enable debug logging |
 | `timeout` | float | 30.0 | Request timeout in seconds |
 | `custom_headers` | dict | {} | Additional HTTP headers |

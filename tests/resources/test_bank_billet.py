@@ -25,7 +25,7 @@ class TestBankBillet:
 
     def test_endpoint(self) -> None:
         """Test resource endpoint."""
-        assert BankBillet._endpoint == "/bank_billets"
+        assert BankBillet._endpoint == "/v1/bank_billets"
 
     def test_status_constants(self) -> None:
         """Test status constants are defined."""
@@ -66,7 +66,7 @@ class TestBankBillet:
         billet = BankBillet.find(1)
 
         assert billet.id == 1
-        mock_connection.get.assert_called_once_with("/bank_billets/1")
+        mock_connection.get.assert_called_once_with("/v1/bank_billets/1")
 
     def test_all_with_filters(self, mock_connection: MagicMock) -> None:
         """Test listing billets with filters."""
@@ -98,7 +98,7 @@ class TestBankBillet:
 
         assert result is True
         assert billet.status == "canceled"
-        mock_connection.put.assert_called_once_with("/bank_billets/1/cancel")
+        mock_connection.put.assert_called_once_with("/v1/bank_billets/1/cancel")
 
     def test_cancel_unpersisted_raises(self) -> None:
         """Test cancel raises for unpersisted billet."""
@@ -124,7 +124,7 @@ class TestBankBillet:
         assert new_billet.amount == 150.00
         assert new_billet.persisted is True
         mock_connection.post.assert_called_once_with(
-            "/bank_billets/1/duplicate",
+            "/v1/bank_billets/1/duplicate",
             data={"expire_at": "2024-12-31", "amount": 150.00},
         )
 

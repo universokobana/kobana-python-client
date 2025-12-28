@@ -45,7 +45,7 @@ class Connection:
         headers.update(self.configuration.custom_headers)
 
         return httpx.Client(
-            base_url=self.configuration.api_url,
+            base_url=self.configuration.base_url,
             headers=headers,
             timeout=self.configuration.timeout,
         )

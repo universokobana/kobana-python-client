@@ -35,7 +35,7 @@ class BankBilletAccount(BaseResource):
         updated_at: Last update timestamp
     """
 
-    _endpoint = "/bank_billet_accounts"
+    _endpoint = "/v1/bank_billet_accounts"
 
     # Status constants
     STATUS_PENDING = "pending"

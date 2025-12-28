@@ -45,7 +45,7 @@ class BankBillet(BaseResource):
         pdf_url: PDF download URL
     """
 
-    _endpoint = "/bank_billets"
+    _endpoint = "/v1/bank_billets"
 
     # Status constants
     STATUS_GENERATING = "generating"

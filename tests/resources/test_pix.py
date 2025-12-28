@@ -25,7 +25,7 @@ class TestPix:
 
     def test_endpoint(self) -> None:
         """Test resource endpoint."""
-        assert Pix._endpoint == "/pix_charges"
+        assert Pix._endpoint == "/v1/pix_charges"
 
     def test_status_constants(self) -> None:
         """Test status constants are defined."""
@@ -66,7 +66,7 @@ class TestPix:
         pix = Pix.find(1)
 
         assert pix.id == 1
-        mock_connection.get.assert_called_once_with("/pix_charges/1")
+        mock_connection.get.assert_called_once_with("/v1/pix_charges/1")
 
     def test_all_with_filters(self, mock_connection: MagicMock) -> None:
         """Test listing Pix charges with filters."""

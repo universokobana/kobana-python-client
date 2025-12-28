@@ -13,15 +13,11 @@ from kobana.errors import ConfigurationError
 load_dotenv()
 
 Environment = Literal["sandbox", "production"]
-ApiVersion = Literal["v1", "v2"]
 
 BASE_URLS: dict[Environment, str] = {
     "sandbox": "https://api-sandbox.kobana.com.br",
     "production": "https://api.kobana.com.br",
 }
-
-# Sentinel value to detect if a parameter was explicitly passed
-_NOT_SET = object()
 
 
 class Configuration:
@@ -31,7 +27,6 @@ class Configuration:
         self,
         api_token: str | None = None,
         environment: Environment | None = None,
-        api_version: ApiVersion | None = None,
         custom_headers: dict[str, str] | None = None,
         debug: bool | None = None,
         timeout: float = 30.0,
@@ -42,7 +37,6 @@ class Configuration:
         Args:
             api_token: API token. Falls back to KOBANA_API_TOKEN env var.
             environment: sandbox or production. Falls back to KOBANA_ENVIRONMENT env var.
-            api_version: v1 or v2. Falls back to KOBANA_API_VERSION env var.
             custom_headers: Additional headers to send with requests.
             debug: Enable debug logging. Falls back to KOBANA_DEBUG env var.
             timeout: Request timeout in seconds.
@@ -63,16 +57,6 @@ class Configuration:
             else:
                 self.environment = "sandbox"
 
-        # API Version: use explicit value, fall back to env var, default to v1
-        if api_version is not None:
-            self.api_version: ApiVersion = api_version
-        else:
-            env_version = os.getenv("KOBANA_API_VERSION", "").lower()
-            if env_version in ("v1", "v2"):
-                self.api_version = env_version  # type: ignore[assignment]
-            else:
-                self.api_version = "v1"
-
         # Debug: use explicit value, fall back to env var, default to False
         if debug is not None:
             self.debug = debug
@@ -88,11 +72,6 @@ class Configuration:
         """Get the base URL for the configured environment."""
         return BASE_URLS[self.environment]
 
-    @property
-    def api_url(self) -> str:
-        """Get the full API URL including version."""
-        return f"{self.base_url}/{self.api_version}"
-
     def validate(self) -> None:
         """Validate that required configuration is present."""
         if not self.api_token:
@@ -105,7 +84,6 @@ class Configuration:
         """Convert configuration to dictionary (excluding sensitive data)."""
         return {
             "environment": self.environment,
-            "api_version": self.api_version,
             "base_url": self.base_url,
             "debug": self.debug,
             "timeout": self.timeout,

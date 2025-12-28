@@ -27,7 +27,6 @@ class TestConnection:
         return Configuration(
             api_token="test-token",
             environment="sandbox",
-            api_version="v1",
         )
 
     @pytest.fixture
@@ -50,7 +49,7 @@ class TestConnection:
 
         mock_client.assert_called_once()
         call_kwargs = mock_client.call_args[1]
-        assert call_kwargs["base_url"] == config.api_url
+        assert call_kwargs["base_url"] == config.base_url
         assert "Authorization" in call_kwargs["headers"]
         assert call_kwargs["headers"]["Authorization"] == "Bearer test-token"
 

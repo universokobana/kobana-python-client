@@ -24,7 +24,7 @@ class Account(BaseResource):
         updated_at: Last update timestamp
     """
 
-    _endpoint = "/accounts"
+    _endpoint = "/v1/accounts"
 
     @classmethod
     def current(cls) -> "Account":

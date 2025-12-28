@@ -10,7 +10,7 @@ from kobana.resources.charge import BankBillet, Pix
 from kobana.resources.financial import Account, BankBilletAccount
 
 if TYPE_CHECKING:
-    from kobana.configuration import ApiVersion, Environment
+    from kobana.configuration import Environment
 
 
 class ChargeProxy:
@@ -93,8 +93,7 @@ class KobanaClient:
     def __init__(
         self,
         api_token: str | None = None,
-        environment: Environment = "sandbox",
-        api_version: ApiVersion = "v1",
+        environment: "Environment" = "sandbox",
         custom_headers: dict[str, str] | None = None,
         debug: bool = False,
         timeout: float = 30.0,
@@ -105,7 +104,6 @@ class KobanaClient:
         Args:
             api_token: Kobana API token (can also be set via KOBANA_API_TOKEN env var)
             environment: API environment ("sandbox" or "production")
-            api_version: API version ("v1" or "v2")
             custom_headers: Additional HTTP headers to send with each request
             debug: Enable debug logging
             timeout: Request timeout in seconds
@@ -113,7 +111,6 @@ class KobanaClient:
         self._configuration = Configuration(
             api_token=api_token or "",
             environment=environment,
-            api_version=api_version,
             custom_headers=custom_headers or {},
             debug=debug,
             timeout=timeout,
@@ -125,8 +122,7 @@ class KobanaClient:
     def configure(
         self,
         api_token: str | None = None,
-        environment: Environment | None = None,
-        api_version: ApiVersion | None = None,
+        environment: "Environment | None" = None,
         custom_headers: dict[str, str] | None = None,
         debug: bool | None = None,
         timeout: float | None = None,
@@ -140,8 +136,6 @@ class KobanaClient:
             self._configuration.api_token = api_token
         if environment is not None:
             self._configuration.environment = environment
-        if api_version is not None:
-            self._configuration.api_version = api_version
         if custom_headers is not None:
             self._configuration.custom_headers = custom_headers
         if debug is not None:

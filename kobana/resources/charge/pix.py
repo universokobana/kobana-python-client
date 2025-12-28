@@ -31,7 +31,7 @@ class Pix(BaseResource):
         updated_at: Last update timestamp
     """
 
-    _endpoint = "/pix_charges"
+    _endpoint = "/v1/pix_charges"
 
     # Status constants
     STATUS_PENDING = "pending"

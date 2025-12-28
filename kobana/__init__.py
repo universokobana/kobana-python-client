@@ -38,7 +38,7 @@ from kobana.resources.charge import BankBillet, Pix
 from kobana.resources.financial import Account, BankBilletAccount
 
 if TYPE_CHECKING:
-    from kobana.configuration import ApiVersion, Environment
+    from kobana.configuration import Environment
 
 __version__ = "0.1.0"
 __all__ = [
@@ -85,7 +85,6 @@ def _get_global_client() -> KobanaClient:
 def configure(
     api_token: str | None = None,
     environment: "Environment" = "sandbox",
-    api_version: "ApiVersion" = "v1",
     custom_headers: dict[str, str] | None = None,
     debug: bool = False,
     timeout: float = 30.0,
@@ -96,7 +95,6 @@ def configure(
     Args:
         api_token: Kobana API token (can also be set via KOBANA_API_TOKEN env var)
         environment: API environment ("sandbox" or "production")
-        api_version: API version ("v1" or "v2")
         custom_headers: Additional HTTP headers to send with each request
         debug: Enable debug logging
         timeout: Request timeout in seconds
@@ -113,7 +111,6 @@ def configure(
     _global_client = KobanaClient(
         api_token=api_token,
         environment=environment,
-        api_version=api_version,
         custom_headers=custom_headers or {},
         debug=debug,
         timeout=timeout,

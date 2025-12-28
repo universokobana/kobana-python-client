@@ -21,7 +21,6 @@ class TestConfiguration:
 
         assert config.api_token == "test-token"
         assert config.environment == "sandbox"
-        assert config.api_version == "v1"
         assert config.debug is False
         assert config.timeout == 30.0
         assert config.custom_headers == {}
@@ -31,7 +30,6 @@ class TestConfiguration:
         config = Configuration(
             api_token="my-token",
             environment="production",
-            api_version="v2",
             debug=True,
             timeout=60.0,
             custom_headers={"X-Custom": "value"},
@@ -39,7 +37,6 @@ class TestConfiguration:
 
         assert config.api_token == "my-token"
         assert config.environment == "production"
-        assert config.api_version == "v2"
         assert config.debug is True
         assert config.timeout == 60.0
         assert config.custom_headers == {"X-Custom": "value"}
@@ -49,7 +46,6 @@ class TestConfiguration:
         env_vars = {
             "KOBANA_API_TOKEN": "env-token",
             "KOBANA_ENVIRONMENT": "production",
-            "KOBANA_API_VERSION": "v2",
             "KOBANA_DEBUG": "true",
         }
         with patch.dict(os.environ, env_vars, clear=True):
@@ -57,7 +53,6 @@ class TestConfiguration:
 
         assert config.api_token == "env-token"
         assert config.environment == "production"
-        assert config.api_version == "v2"
         assert config.debug is True
 
     def test_explicit_values_override_env(self) -> None:
@@ -85,15 +80,6 @@ class TestConfiguration:
         config = Configuration(api_token="test", environment="production")
         assert config.base_url == "https://api.kobana.com.br"
 
-    def test_api_url(self) -> None:
-        """Test full API URL."""
-        config = Configuration(
-            api_token="test",
-            environment="sandbox",
-            api_version="v1",
-        )
-        assert config.api_url == "https://api-sandbox.kobana.com.br/v1"
-
     def test_validate_success(self) -> None:
         """Test successful validation."""
         config = Configuration(api_token="valid-token")
@@ -114,7 +100,6 @@ class TestConfiguration:
         config = Configuration(
             api_token="secret-token",
             environment="sandbox",
-            api_version="v1",
             debug=True,
             timeout=45.0,
         )
@@ -123,7 +108,6 @@ class TestConfiguration:
         # Should not include api_token (sensitive)
         assert "api_token" not in result
         assert result["environment"] == "sandbox"
-        assert result["api_version"] == "v1"
         assert result["debug"] is True
         assert result["timeout"] == 45.0
         assert "base_url" in result

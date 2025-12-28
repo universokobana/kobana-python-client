@@ -20,7 +20,6 @@ class TestKobanaClient:
 
         assert client.configuration.api_token == "test-token"
         assert client.configuration.environment == "sandbox"
-        assert client.configuration.api_version == "v1"
         assert client.configuration.debug is False
 
     def test_initialization_custom(self) -> None:
@@ -28,7 +27,6 @@ class TestKobanaClient:
         client = KobanaClient(
             api_token="my-token",
             environment="production",
-            api_version="v2",
             debug=True,
             timeout=60.0,
             custom_headers={"X-Custom": "header"},
@@ -36,7 +34,6 @@ class TestKobanaClient:
 
         assert client.configuration.api_token == "my-token"
         assert client.configuration.environment == "production"
-        assert client.configuration.api_version == "v2"
         assert client.configuration.debug is True
         assert client.configuration.timeout == 60.0
         assert client.configuration.custom_headers == {"X-Custom": "header"}

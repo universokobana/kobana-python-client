@@ -76,11 +76,12 @@ kobana-python-client/
 class Configuration:
     api_token: str
     environment: Literal["sandbox", "production"] = "sandbox"
-    api_version: str = "v1"
     custom_headers: dict = {}
     debug: bool = False
     timeout: float = 30.0
 ```
+
+Note: API version is defined per-resource (e.g., `/v1/bank_billets`), not globally configured.
 
 #### 2. Client
 

@@ -25,7 +25,7 @@ class TestBankBilletAccount:
 
     def test_endpoint(self) -> None:
         """Test resource endpoint."""
-        assert BankBilletAccount._endpoint == "/bank_billet_accounts"
+        assert BankBilletAccount._endpoint == "/v1/bank_billet_accounts"
 
     def test_status_constants(self) -> None:
         """Test status constants are defined."""
@@ -65,7 +65,7 @@ class TestBankBilletAccount:
         account = BankBilletAccount.find(1)
 
         assert account.id == 1
-        mock_connection.get.assert_called_once_with("/bank_billet_accounts/1")
+        mock_connection.get.assert_called_once_with("/v1/bank_billet_accounts/1")
 
     def test_all_with_filters(self, mock_connection: MagicMock) -> None:
         """Test listing accounts with filters."""
@@ -91,7 +91,7 @@ class TestBankBilletAccount:
 
         assert result is True
         assert account.status == "homologating"
-        mock_connection.get.assert_called_once_with("/bank_billet_accounts/1/ask")
+        mock_connection.get.assert_called_once_with("/v1/bank_billet_accounts/1/ask")
 
     def test_validate(self, mock_connection: MagicMock) -> None:
         """Test validating an account."""
@@ -104,7 +104,7 @@ class TestBankBilletAccount:
 
         assert result is True
         assert account.status == "active"
-        mock_connection.put.assert_called_once_with("/bank_billet_accounts/1/validate")
+        mock_connection.put.assert_called_once_with("/v1/bank_billet_accounts/1/validate")
 
     def test_set_default(self, mock_connection: MagicMock) -> None:
         """Test setting account as default."""
@@ -117,7 +117,7 @@ class TestBankBilletAccount:
 
         assert result is True
         assert account.is_default is True
-        mock_connection.put.assert_called_once_with("/bank_billet_accounts/1/set_default")
+        mock_connection.put.assert_called_once_with("/v1/bank_billet_accounts/1/set_default")
 
     def test_status_properties(self) -> None:
         """Test status helper properties."""
