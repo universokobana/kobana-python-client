@@ -1,0 +1,142 @@
+interactions:
+- request:
+    body: ''
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Authorization:
+      - FILTERED
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Host:
+      - api-sandbox.kobana.com.br
+      User-Agent:
+      - kobana-python-client/0.1.0
+    method: GET
+    uri: https://api-sandbox.kobana.com.br/v1/bank_billets?page=1&per_page=1
+  response:
+    body:
+      string: "[{\"id\":732346,\"uid\":\"0198c55e-8858-7da9-b15e-9fee829b9435\",\"expire_at\":\"2025-08-28\",\"paid_at\":null,\"description\":\"\",\"status\":\"opened\",\"registration_status\":\"requested\",\"customer_person_name\":\"Rafael
+        Lima\",\"customer_cnpj_cpf\":\"091.160.597-51\",\"customer_address\":\"Avenida
+        Rui Barbosa\",\"customer_state\":\"RJ\",\"customer_neighborhood\":\"S\xE3o
+        Francisco\",\"customer_zipcode\":\"24360440\",\"customer_address_number\":\"\",\"customer_address_complement\":\"\",\"customer_phone_number\":null,\"customer_email\":null,\"customer_email_cc\":null,\"customer_ignore_email\":false,\"customer_ignore_sms\":false,\"customer_mobile_local_code\":null,\"customer_mobile_number\":null,\"customer_nickname\":\"\",\"customer_notes\":null,\"created_via_api\":false,\"customer_city_name\":\"Niter\xF3i\",\"paid_amount\":null,\"amount\":200.0,\"url\":\"https://sandbox.bole.to/3/lqbvvl\",\"formats\":{\"default\":\"https://sandbox.bole.to/3/lqbvvl\",\"png\":\"https://sandbox.bole.to/3/lqbvvl.png\",\"pdf\":\"https://sandbox.bole.to/3/lqbvvl.pdf\",\"boleto_hibrido\":\"https://sandbox.bole.to/3/lqbvvl/boleto_hibrido\",\"boleto_pix\":\"https://sandbox.bole.to/3/lqbvvl/boleto_pix\",\"barcode\":\"https://sandbox.bole.to/3/lqbvvl/barcode\",\"envelope\":\"https://sandbox.bole.to/3/lqbvvl/envelope\",\"letter\":\"https://sandbox.bole.to/3/lqbvvl/letter\",\"line\":\"https://sandbox.bole.to/3/lqbvvl/line\",\"recibo\":\"https://sandbox.bole.to/3/lqbvvl/recibo\",\"pix_qrcode\":\"https://sandbox.bole.to/3/lqbvvl/pix_qrcode\"},\"meta\":null,\"fine_for_delay\":null,\"fine_type\":0,\"fine_percentage\":null,\"fine_value\":null,\"days_for_fine\":null,\"late_payment_interest\":null,\"interest_type\":0,\"interest_daily_value\":null,\"interest_daily_percentage\":null,\"interest_monthly_percentage\":null,\"days_for_interest\":null,\"discount_type\":0,\"discount_limit_date\":null,\"discount_value\":null,\"discount_percentage\":null,\"days_for_revoke\":null,\"notes\":null,\"payment_count\":1,\"bank_billet_account_id\":123,\"beneficiary_name\":\"Rafael
+        de Lima Paula\",\"beneficiary_cnpj_cpf\":\"05.813.794/0001-26\",\"beneficiary_address\":\"Avenida
+        Rui Barbosa, 457, 301, S\xE3o Francisco, Niter\xF3i, RJ, 24360440\",\"beneficiary_assignor_code\":\"0001
+        / 1234567\",\"guarantor_name\":\"\",\"guarantor_cnpj_cpf\":null,\"payment_place\":\"Pag\xE1vel
+        em qualquer banco at\xE9 a data de vencimento.\",\"instructions\":\"\",\"document_date\":null,\"document_type\":\"02\",\"document_number\":\"\",\"acceptance\":\"N\",\"processed_our_number\":\"00030973\",\"processed_our_number_raw\":\"00030973\",\"bank_contract_slug\":\"sicoob-02\",\"agency_number\":\"4327\",\"agency_digit\":\"3\",\"account_number\":\"00003666\",\"account_digit\":\"8\",\"extra1\":\"1234567\",\"extra1_digit\":null,\"extra2\":null,\"extra2_digit\":null,\"line\":\"75691.00014
+        02123.456705 00309.730018 9 11870000020000\",\"our_number\":\"3097\",\"customer_subscription_id\":null,\"installment_total\":null,\"installment_number\":null,\"installment_id\":null,\"carne_url\":null,\"bank_billet_layout_id\":null,\"created_at\":\"2025-08-19T23:46:03-03:00\",\"updated_at\":\"2025-08-19T23:46:04-03:00\",\"tags\":[],\"tag_list\":null,\"document_type_label\":\"DM\",\"addons\":null,\"ignore_email\":false,\"ignore_sms\":false,\"ignore_whatsapp\":false,\"sue_code\":null,\"revoke_code\":null,\"first_instruction\":null,\"second_instruction\":null,\"guarantor_address_number\":null,\"guarantor_neighborhood\":null,\"guarantor_phone_number\":null,\"guarantor_city_name\":null,\"guarantor_state\":null,\"guarantor_zipcode\":null,\"guarantor_address\":null,\"guarantor_address_complement\":null,\"barcode\":\"75699118700000200001000102123456700030973001\",\"registered_at\":null,\"prevent_registration\":false,\"customer_id\":791323,\"control_number\":null,\"divergent_payment_type\":null,\"divergent_payment_value_type\":null,\"divergent_payment_maximum_value\":null,\"divergent_payment_minimum_value\":null,\"divergent_payment_maximum_percentage\":null,\"divergent_payment_minimum_percentage\":null,\"divergent_payment_limit\":null,\"days_for_discount\":null,\"days_for_second_discount\":null,\"second_discount_percentage\":null,\"second_discount_value\":null,\"days_for_third_discount\":null,\"third_discount_percentage\":null,\"third_discount_value\":null,\"days_for_sue\":null,\"days_for_negativation\":null,\"interest_percentage\":null,\"interest_value\":null,\"interest_days_type\":0,\"customer_contact_person\":\"\",\"custom_attachment_name\":\"\",\"split_payment\":false,\"dispatch_type\":1,\"charge_type\":1,\"custom_data\":null,\"issued_at\":\"2025-08-19T23:46:03-03:00\",\"shorten_url\":\"https://sandbox.bole.to/3/lqbvvl\",\"pix_enabled\":false,\"pix_qrcode\":null,\"password_protected_mode\":\"disabled\",\"revoked_at\":null,\"recipient_account\":null,\"pix_txid\":null,\"cancel_type\":null,\"cancellation_reason\":null,\"prevent_pix\":false,\"reduction_amount\":null,\"instructions_mode\":1,\"import_id\":null,\"reduction_type\":3,\"reduction_percentage\":null,\"url_hash\":\"lqbvvl\",\"financial_provider_external_id\":null,\"days_for_sue_type\":null,\"credit_bureau\":null,\"after_create\":[],\"bank_billet_discharges\":[],\"bank_billet_remittances\":[{\"id\":640051,\"uid\":\"0198c55f-2f26-7e3b-a8ea-349239b74a35\",\"our_code\":\"1001\",\"occurrence\":\"01\",\"remittance_id\":null,\"bank_billet_id\":732346,\"bank_billet_account_id\":123,\"processed_at\":null,\"occurrence_detail\":\"Entrada
+        de T\xEDtulo\",\"created_at\":\"2025-08-19T23:46:46-03:00\",\"updated_at\":\"2025-08-19T23:46:46-03:00\"}],\"bank_billet_payments\":[],\"bank_billet_registrations\":[],\"bank_billet_split_accounts\":[],\"pix\":[],\"payments\":[]}]"
+    headers:
+      Cache-Control:
+      - max-age=0, private, must-revalidate
+      Connection:
+      - keep-alive
+      Content-Security-Policy-Report-Only:
+      - 'base-uri ''none''; default-src ''self'' https://app-sandbox.kobana.com.br
+        https://boletosimples.com.br https://*.boletosimples.com.br https://kobana.com.br
+        https://*.kobana.com.br; font-src ''self'' data: https://app-sandbox.kobana.com.br
+        https://fonts.googleapis.com https://fonts.gstatic.com https://themes.googleusercontent.com
+        https://cdnjs.cloudflare.com https://fonts.intercomcdn.com https://cdn.bb.com.br
+        https://cdn.capture.dev; img-src ''self'' data: https://app-sandbox.kobana.com.br
+        https://maps.googleapis.com https://boleto.test:5001 https://bole.to https://*.google-analytics.com
+        https://*.googletagmanager.com https://ssl.gstatic.com https://www.gstatic.com
+        https://*.g.doubleclick.net https://*.google.com https://*.google.com.br https://googleads.g.doubleclick.net
+        https://www.facebook.com https://secure.gravatar.com https://albato.com https://zapier-images.imgix.net
+        https://boletosimples-sandbox.s3.amazonaws.com https://kobana-sandbox.s3.amazonaws.com
+        https://d3caatrp30sdc5.cloudfront.net; object-src ''none''; script-src ''self''
+        ''unsafe-inline'' ''strict-dynamic'' https://app-sandbox.kobana.com.br https://cdn.zapier.com
+        https://albato.com https://widget.pluga.co https://cdn.capture.dev ''nonce-/lsHz1FVEUO8n/FSLKLbqA=='';
+        style-src ''self'' ''unsafe-inline'' https://app-sandbox.kobana.com.br https://fonts.googleapis.com
+        https://tagmanager.google.com https://cdn.zapier.com https://cdn.capture.dev
+        https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css
+        https://cdn.jsdelivr.net/npm/@simonwep/pickr/dist/themes/nano.min.css https://cdnjs.cloudflare.com/ajax/libs/jquery-datetimepicker/2.5.20/jquery.datetimepicker.min.css;
+        child-src ''self'' https://www.googleadservices.com https://docs.google.com
+        https://googleads.g.doubleclick.net https://www.google.com https://www.google.com.br
+        https://app.popupdomination.com https://bid.g.doubleclick.net https://widget.pluga.co
+        https://www.googletagmanager.com https://www.facebook.com https://www.youtube.com
+        https://www.recaptcha.net https://app.capture.dev; frame-src ''self'' https://www.googleadservices.com
+        https://docs.google.com https://googleads.g.doubleclick.net https://www.google.com
+        https://www.google.com.br https://app.popupdomination.com https://bid.g.doubleclick.net
+        https://widget.pluga.co https://www.googletagmanager.com https://www.facebook.com
+        https://www.youtube.com https://www.recaptcha.net https://app.capture.dev;
+        connect-src ''self'' https://boletosimples.com.br https://*.boletosimples.com.br
+        https://kobana.com.br https://*.kobana.com.br https://*.google-analytics.com
+        https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net
+        https://*.google.com https://*.google.com.br https://*.amplitude.com https://*.mixpanel.com
+        https://*.mxpnl.com https://*.intercom.io wss://*.intercom.io https://albato.com
+        https://zapier.com https://api.zapier.com https://*.lr-ingest.io/ https://recaptchaenterprise.googleapis.com
+        https://www.recaptcha.net'
+      Content-Type:
+      - application/json; charset=utf-8
+      Cross-Origin-Embedder-Policy:
+      - unsafe-none
+      Cross-Origin-Opener-Policy:
+      - unsafe-none
+      Cross-Origin-Resource-Policy:
+      - cross-origin
+      Date:
+      - Sun, 28 Dec 2025 00:42:17 GMT
+      Etag:
+      - W/"6e3eb6061b62a9fdc04495c8a6c6edee"
+      Expect-Ct:
+      - max-age=0, report-uri="https://boletosimples.report-uri.com/r/d/ct/reportOnly"
+      Nel:
+      - '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}'
+      Page:
+      - '1'
+      Per-Page:
+      - '1'
+      Ratelimit-Limit:
+      - '60'
+      Ratelimit-Remaining:
+      - '32'
+      Referrer-Policy:
+      - strict-origin-when-cross-origin
+      Report-To:
+      - '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=Jk%2BaMU7woANxqoFjsqrfElcj0tQuy1xCB3IY10BvPQA%3D\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\u0026ts=1766882536"}],"max_age":3600}'
+      Reporting-Endpoints:
+      - heroku-nel="https://nel.heroku.com/reports?s=Jk%2BaMU7woANxqoFjsqrfElcj0tQuy1xCB3IY10BvPQA%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1766882536"
+      Server:
+      - Heroku
+      Strict-Transport-Security:
+      - max-age=31556952; includeSubDomains; preload
+      Vary:
+      - Origin,Accept-Encoding
+      Via:
+      - 1.1 heroku-router, 1.1 80677c288b4024a45c671874b4fa625a.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - SW9zG22YSHZjgOPhI-je-naxIrhwn5ihe8M25sRR4WZuD9rVS5b3sg==
+      X-Amz-Cf-Pop:
+      - MIA3-C1
+      X-Cache:
+      - Miss from cloudfront
+      X-Content-Type-Options:
+      - nosniff
+      X-Download-Options:
+      - noopen
+      X-Frame-Options:
+      - DENY
+      X-Permitted-Cross-Domain-Policies:
+      - none
+      X-Rack-Cors:
+      - miss; no-origin
+      X-Ratelimit-Limit:
+      - '60'
+      X-Ratelimit-Remaining:
+      - '32'
+      X-Request-Id:
+      - 973dae8c-ef5d-7c20-d31e-f03f6a280259
+      X-Runtime:
+      - '0.047426'
+      X-Xss-Protection:
+      - 1; mode=block
+      content-length:
+      - '5207'
+    status:
+      code: 200
+      message: OK
+version: 1

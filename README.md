@@ -1,6 +1,6 @@
 # Kobana Python SDK
 
-A Python client library for the [Kobana](https://ai.kobana.com.br) financial automation API.
+A Python client library for the [Kobana](https:/www.kobana.com.br) financial automation API.
 
 ## Installation
 
